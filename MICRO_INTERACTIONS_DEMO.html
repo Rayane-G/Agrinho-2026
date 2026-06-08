@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎬 Demonstrador de Micro-Interações - Agrinho 2026</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      padding: 0;
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      font-family: 'Inter', -apple-system, sans-serif;
+    }
+
+    .demo-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .demo-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .demo-header h1 {
+      color: #2d7a3e;
+      margin: 0 0 0.5rem 0;
+      font-size: 2.5rem;
+    }
+
+    .demo-header p {
+      color: #6b7280;
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .demo-section {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .demo-section:nth-child(2) { animation-delay: 100ms; }
+    .demo-section:nth-child(3) { animation-delay: 200ms; }
+    .demo-section:nth-child(4) { animation-delay: 300ms; }
+    .demo-section:nth-child(5) { animation-delay: 400ms; }
+
+    .demo-section h2 {
+      color: #2d7a3e;
+      font-size: 1.5rem;
+      margin: 0 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .demo-section p {
+      color: #6b7280;
+      margin: 0 0 1.5rem 0;
+      line-height: 1.6;
+    }
+
+    .demo-box {
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ========== DEMO 1: BOTÕES ========== */
+
+    .button-demo {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* ========== DEMO 2: MENU ========== */
+
+    .nav-demo {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 1rem;
+      border-bottom: 2px solid #e5e7eb;
+      margin-bottom: 1rem;
+    }
+
+    .nav-demo a {
+      color: #6b7280;
+      text-decoration: none;
+      font-weight: 500;
+      padding-bottom: 4px;
+      position: relative;
+      transition: color 150ms ease-in-out;
+    }
+
+    .nav-demo a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #2d7a3e, #85c965);
+      transition: width 250ms ease-in-out;
+    }
+
+    .nav-demo a:hover {
+      color: #1a1a1a;
+    }
+
+    .nav-demo a:hover::after {
+      width: 100%;
+    }
+
+    /* ========== DEMO 3: CARDS ========== */
+
+    .cards-demo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 1rem;
+    }
+
+    .card-demo {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 250ms ease-in-out;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .card-demo:nth-child(1) { animation-delay: 0ms; }
+    .card-demo:nth-child(2) { animation-delay: 100ms; }
+    .card-demo:nth-child(3) { animation-delay: 200ms; }
+
+    .card-demo:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-demo h3 {
+      color: #2d7a3e;
+      margin: 0 0 0.5rem 0;
+      font-size: 1.2rem;
+    }
+
+    .card-demo p {
+      color: #6b7280;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    /* ========== DEMO 4: FADE-IN ========== */
+
+    .fade-demo {
+      padding: 1rem;
+    }
+
+    .fade-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .fade-item {
+      background: linear-gradient(135deg, #2d7a3e, #4a9b57);
+      color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .fade-item:nth-child(1) { animation-delay: 0ms; }
+    .fade-item:nth-child(2) { animation-delay: 100ms; }
+    .fade-item:nth-child(3) { animation-delay: 200ms; }
+    .fade-item:nth-child(4) { animation-delay: 300ms; }
+    .fade-item:nth-child(5) { animation-delay: 400ms; }
+
+    .fade-item h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .fade-item p {
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+      font-size: 0.85rem;
+    }
+
+    /* ========== DEMO 5: COMBINADO ========== */
+
+    .combo-demo {
+      padding: 1rem;
+    }
+
+    .combo-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .combo-item {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 250ms ease-in-out;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .combo-item:nth-child(1) { animation-delay: 0ms; }
+    .combo-item:nth-child(2) { animation-delay: 100ms; }
+    .combo-item:nth-child(3) { animation-delay: 200ms; }
+
+    .combo-item:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 15px -3px rgba(45, 122, 62, 0.2);
+      border-color: #2d7a3e;
+    }
+
+    .combo-item h3 {
+      color: #2d7a3e;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .combo-item p {
+      color: #6b7280;
+      margin: 0 0 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .combo-item .button {
+      width: 100%;
+    }
+
+    /* ========== RESET BUTTON ========== */
+
+    .reset-button {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      padding: 1rem 1.5rem;
+      background: #2d7a3e;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: all 250ms ease-in-out;
+      z-index: 100;
+    }
+
+    .reset-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+    }
+
+    .reset-button:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 640px) {
+      .reset-button {
+        bottom: 1rem;
+        right: 1rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+      }
+
+      .demo-header h1 {
+        font-size: 1.75rem;
+      }
+
+      .nav-demo {
+        gap: 1rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stats {
+      background: linear-gradient(135deg, #2d7a3e, #4a9b57);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .stat:nth-child(1) { animation-delay: 0ms; }
+    .stat:nth-child(2) { animation-delay: 100ms; }
+    .stat:nth-child(3) { animation-delay: 200ms; }
+
+    .stat h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .stat p {
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-container">
+    <!-- HEADER -->
+    <div class="demo-header">
+      <h1>🎬 Demonstrador de Micro-Interações</h1>
+      <p>Seu site agora é dinâmico, interativo e profissional!</p>
+    </div>
+
+    <!-- DEMO 1: BOTÕES -->
+    <section class="demo-section">
+      <h2>1️⃣ Hover em Botões (Zoom + Cor + Sombra)</h2>
+      <p>Passe o mouse nos botões abaixo para ver o efeito de zoom, mudança de cor e aumento de sombra:</p>
+      <div class="demo-box button-demo">
+        <button class="button primary">✨ Botão Primário</button>
+        <button class="button secondary">🔗 Botão Secundário</button>
+      </div>
+    </section>
+
+    <!-- DEMO 2: MENU -->
+    <section class="demo-section">
+      <h2>2️⃣ Underline Animado no Menu</h2>
+      <p>Passe o mouse nos links abaixo para ver a linha verde surgindo:</p>
+      <div class="demo-box nav-demo">
+        <a href="#inicio">Início</a>
+        <a href="#futuro">Futuro</a>
+        <a href="#tecnologia">Tecnologia</a>
+        <a href="#processo">Processo</a>
+        <a href="#impacto">Impacto</a>
+      </div>
+    </section>
+
+    <!-- DEMO 3: CARDS COM FADE-IN -->
+    <section class="demo-section">
+      <h2>3️⃣ Cards com Fade-In e Hover</h2>
+      <p>Os cards aparecem suavemente ao carregar (recarregue a página com F5). Passe o mouse para ver a elevação:</p>
+      <div class="demo-box cards-demo">
+        <div class="card-demo">
+          <h3>🌱 Card 1</h3>
+          <p>Entra primeiro (0ms)</p>
+        </div>
+        <div class="card-demo">
+          <h3>⚡ Card 2</h3>
+          <p>Entra depois (100ms)</p>
+        </div>
+        <div class="card-demo">
+          <h3>🎯 Card 3</h3>
+          <p>Entra por último (200ms)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO 4: FADE-IN CASCATA -->
+    <section class="demo-section">
+      <h2>4️⃣ Animação Cascata (Fade-In Escalonado)</h2>
+      <p>Recarregue a página com F5 para ver os elementos aparecendo um após o outro:</p>
+      <div class="demo-box fade-demo">
+        <div class="fade-items">
+          <div class="fade-item">
+            <h4>+25%</h4>
+            <p>Eficiência</p>
+          </div>
+          <div class="fade-item">
+            <h4>72%</h4>
+            <p>Redução Fertil.</p>
+          </div>
+          <div class="fade-item">
+            <h4>40%</h4>
+            <p>Menos Água</p>
+          </div>
+          <div class="fade-item">
+            <h4>95%</h4>
+            <p>Precisão</p>
+          </div>
+          <div class="fade-item">
+            <h4>100%</h4>
+            <p>Sustentável</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO 5: COMBINADO -->
+    <section class="demo-section">
+      <h2>5️⃣ Combinação de Efeitos</h2>
+      <p>Cards com fade-in, hover com elevação e botões interativos:</p>
+      <div class="demo-box combo-demo">
+        <div class="combo-items">
+          <div class="combo-item">
+            <h3>🚀 Começar</h3>
+            <p>Clique para explorar toda a plataforma com funcionalidades completas.</p>
+            <button class="button primary">Começar Agora</button>
+          </div>
+          <div class="combo-item">
+            <h3>📚 Aprender</h3>
+            <p>Conheça como a Agricultura 5.0 pode revolucionar sua produção.</p>
+            <button class="button secondary">Saiba Mais</button>
+          </div>
+          <div class="combo-item">
+            <h3>💬 Contato</h3>
+            <p>Fale conosco sobre como implementar essas soluções em sua fazenda.</p>
+            <button class="button primary">Entrar em Contato</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat">
+        <h4>8</h4>
+        <p>Micro-interações</p>
+      </div>
+      <div class="stat">
+        <h4>4</h4>
+        <p>Animações CSS</p>
+      </div>
+      <div class="stat">
+        <h4>100%</h4>
+        <p>Responsivo</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET BUTTON -->
+  <button class="reset-button" onclick="location.reload()">🔄 Recarregar</button>
+
+</body>
+</html>
